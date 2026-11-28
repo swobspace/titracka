@@ -53,6 +53,10 @@ $navbar-light-hover-color: #fff;
 
 @import "bootstrap/scss/bootstrap";
 
+// import 'bootstrap/dist/css/bootstrap.css';
+@import 'bootstrap-icons/font/bootstrap-icons';
+@import '@fullcalendar/bootstrap5/theme';
+
 
 body {
   padding-top: 65px;
@@ -360,3 +364,11 @@ nav.sidebar a.privateTasks::before {
   font: var(--fa-font-solid);
 }
 
+
+// fullcalendar
+.fc-align-center {
+  text-align: center;
+}
+.fc-align-center > * {
+  justify-content: flex-center;
+}
