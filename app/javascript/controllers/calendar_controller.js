@@ -6,9 +6,6 @@ import dayGridPlugin from 'fullcalendar/daygrid'
 import interactionPlugin from 'fullcalendar/interaction'
 import deLocale from 'fullcalendar/locales/de'
 
-import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap-icons/font/bootstrap-icons.css'
-
 export default class extends Controller {
   static values = {
     url: String
@@ -26,24 +23,26 @@ export default class extends Controller {
     let _this = this
     this.calendar = new Calendar(this.element, {
       plugins: [interactionPlugin, dayGridPlugin, multiMonthPlugin, bootstrap5Plugin],
-      eventBackgroundColor: '#176775',
+      backgroundEventColor: '#176775',
       selectable: true,
       initialView: 'dayGridMonth',
       multiMonthMaxColumns: 3,
       fixedWeekCount: false,
       events: '/workdays.json',
       defaultAllDay: true,
-      weekNumbers: false,
+      weekNumbers: true,
       firstDay: 1,
       locale: deLocale,
       headerToolbar: {
         right: 'prev,next today dayGridMonth,multiMonthYear',
-        center: 'title',
-        left: ''
+        center: '',
+        left: 'title'
       },
+      dayHeaderAlign: 'center',
       views: {
         dayGrid: {},
-        multiMonthYear: {}
+        multiMonthYear: {},
+        list: {},
       },
       dateClick: function(info) {
         console.log('Clicked on: ' + info.dateStr)

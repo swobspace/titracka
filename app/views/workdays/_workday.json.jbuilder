@@ -23,11 +23,11 @@ json.start workday.date
 
 if workday.day_type.blank?
   if workday.decorate.duration == 0
-    json.backgroundColor '#FFFFFF'
+    json.contrastColor 'white'
   end
 else
-  json.backgroundColor '#FFB700'
-  json.textColor '#111'
+  json.color '#FFB700'
+  json.contrastColor 'black'
 end
 
-json.classNames ['text-center']
+json.className 'fc-align-center'
