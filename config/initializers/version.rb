@@ -1,6 +1,6 @@
 module Titracka
   VERSION     = "2.3.3-dev".freeze
-  RELEASEDATE = "2026-11-24".freeze
+  RELEASEDATE = "2026-11-28".freeze
 end
 
 #
