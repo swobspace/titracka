@@ -40,7 +40,9 @@
     <% unless controller.action_name =~ /(new|edit)/ %>
       <%= render_breadcrumbs %>
     <% end %>
-    <%= show_flash %>
+    <div id="ts_flash" aria-live="polite">
+      <%= render FlashComponent.new %>
+    </div>
     <%= yield %>
   </div>
 

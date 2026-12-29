@@ -20,6 +20,54 @@ RSpec.describe "/tasks", type: :request do
     allow_any_instance_of(Ability).to receive_message_chain(:rights, :manager, :org_units).and_return([ou.id])
   end
 
+  describe "task Turbo Streams" do
+    def streams
+      Nokogiri::HTML.fragment(response.body).css("turbo-stream")
+    end
+
+    def expect_refresh_warning
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      expect(streams.map { |s| s["target"] }).to eq(["ts_flash"])
+      expect(streams.first["action"]).to eq("update")
+      expect(streams.css('[role="alert"]').size).to eq(1)
+    end
+
+    it "keeps the task list intact when creating without a display mode" do
+      post tasks_url(format: :turbo_stream), params: { task: valid_attributes }
+      expect_refresh_warning
+
+      get tasks_url
+      assert_select "#ts_flash", count: 1
+      assert_select "#ts_flash .alert-danger", count: 0
+      post tasks_url(format: :turbo_stream), params: { task: valid_attributes }
+      expect(streams.map { |s| s["target"] }).to contain_exactly("ts_tasks", "ts_flash")
+      expect(streams.css(".alert-danger")).to be_empty
+    end
+
+    it "does not assume a missing mode is the task detail view" do
+      task = Task.create! valid_attributes
+      patch task_url(task, format: :turbo_stream), params: { task: { subject: "Revised" } }
+      expect_refresh_warning
+      expect(task.reload.subject).to eq("Revised")
+    end
+
+    it "reports a missing mode after deleting a task" do
+      task = Task.create! valid_attributes
+      delete task_url(task, format: :turbo_stream)
+      expect_refresh_warning
+    end
+
+    it "still refreshes task cards and the detail view" do
+      task = Task.create! valid_attributes
+      get tasks_url(view: "cards")
+      post tasks_url(format: :turbo_stream), params: { task: valid_attributes }
+      expect(streams.map { |s| s["target"] }).to contain_exactly("ts_task_cards", "ts_flash")
+      get task_url(task)
+      patch task_url(task, format: :turbo_stream), params: { task: { subject: "Revised" } }
+      expect(streams.map { |s| s["target"] }).to contain_exactly("ts_show_task", "ts_flash")
+    end
+  end
+
   describe "GET /index" do
     it "renders a successful response" do
       Task.create! valid_attributes

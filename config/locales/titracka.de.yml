@@ -5,6 +5,7 @@ de:
   'no': Nein
   # mostly used in navigation
   titracka:
+    task_refresh_failed: "Die Aufgabenansicht konnte nicht aktualisiert werden. Bitte laden Sie die Seite neu."
     action: Aktion
     cardboard: Cardboard
     configuration: Konfiguration
